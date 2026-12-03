@@ -35,11 +35,11 @@ Score each option on the aspects that matter for this goal. Skip aspects that ge
 
 | Aspect | What to check |
 |---|---|
-| **Security** | Attack surface, least privilege, secrets handling, network exposure, blast radius, audit trail, compliance |
+| **Security** | Attack surface, least privilege, secrets handling, network exposure, blast radius, audit trail, compliance. Unofficial (third-party) libraries, images, plugins and services, meaning ones not maintained by the language, platform or vendor itself (e.g. a community wrapper rather than the official AWS SDK), carry higher supply-chain risk. For each one, check whether an official option covers the need, who maintains it, how active and widely used it is, and its known CVEs |
 | **Cost** | Direct cost (compute, licences, data transfer) with rough numbers where possible, plus people cost to build and run |
 | **Feasibility** | Effort and time to deliver, team skills, fit with existing stack, dependencies and blockers |
 | **Reliability** | Failure modes, single points of failure, recovery, HA/DR |
-| **Operability** | Day-2 burden: monitoring, upgrades, on-call load, debuggability, docs |
+| **Maintenance / operability** | Day-2 burden: monitoring, on-call load, debuggability, docs. Count the dependencies (libraries, tools, services): each must be kept on a supported, patched version to stay clear of vulnerabilities, so more dependencies means more upgrade work and more breaking changes. Prefer what the stack or standard library already provides |
 | **Scalability / performance** | Headroom at realistic (not hypothetical) growth, latency, limits and quotas |
 | **Reversibility / lock-in** | How hard it is to undo or migrate away |
 | **Best-practice alignment** | How it compares with vendor guidance and common industry practice (e.g. AWS Well-Architected, CNCF, OWASP), citing the source |
