@@ -7,6 +7,16 @@ description: "Review a GitHub PR: explain what/why/how, flag explicit errors and
 
 Keep everything concise and straight to the point. No preamble, no filler. The user will ask if something is unclear.
 
+## 0. Pick a PR
+
+If no PR was given, say "No PR was given. I'll look for PRs waiting on your review." Then list the open PRs that request the user's review:
+
+```sh
+gh search prs --review-requested=@me --state=open --json repository,number,title,author,updatedAt
+```
+
+Show them as a short table (repo#number, title, author, updated) and ask which one to review. If there are none, say so and ask for a PR URL or `repo#number`.
+
 ## 1. Gather
 
 1. `gh pr view <pr> --json title,body,author,baseRefName,headRefName,files,additions,deletions` — metadata
