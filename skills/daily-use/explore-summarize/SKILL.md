@@ -33,12 +33,13 @@ First decide which kind of content it is, then use the matching format. Keep eve
 
 Publish an **Artifact** with one timeline of events and actions, in time order:
 
-| Time (JST) | Type | What happened |
-|---|---|---|
-| 10:02 | Event | Alert fired: API 5xx > 5% |
-| 10:10 | Action | @alice rolled back deploy v1.2.3 |
+| Time (JST) | Type | What happened | Why | Impact |
+|---|---|---|---|---|
+| 10:02 | Event | Alert fired: API 5xx > 5% | — | ~30% of checkout requests failing |
+| 10:10 | Action | @alice rolled back deploy v1.2.3 | 5xx started right after v1.2.3 went out | 5xx back to baseline by 10:15 |
 
 - One short line per row; merge minor steps
+- Action rows: **Why** = the reason it was taken (evidence or hypothesis); **Impact** = what changed after it (fixed, no effect, side effects). Event rows: Why is "—" unless the cause is known
 - Under the timeline: impact, root cause (or "unknown"), open follow-ups
 - Give the artifact link in the chat with a 2–3 line summary
 
