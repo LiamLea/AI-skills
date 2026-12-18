@@ -1,9 +1,9 @@
 ---
-name: pr-review
+name: review-pr
 description: "Review a GitHub PR: explain what/why/how, flag explicit errors and structural concerns without nitpicking, check that fixes reach their target and meet its requirements, and approve simple PRs once the user gives the go-ahead. Use when asked to: review a PR, look at a PR, check a pull request, or given a GitHub PR URL/number."
 ---
 
-# PR Review
+# Review PR
 
 Keep everything concise and straight to the point. No preamble, no filler. The user will ask if something is unclear.
 
