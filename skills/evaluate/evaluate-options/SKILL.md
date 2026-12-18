@@ -1,9 +1,9 @@
 ---
-name: evaluate
+name: evaluate-options
 description: "Comprehensively evaluate the options currently on the table (a design, approach, tool, setup or plan from the conversation) across security, cost, feasibility, reliability, operability and other relevant aspects; conclude whether it makes sense in the real world and follows best practice; and recommend a better option if one exists. Use when asked to: evaluate this, assess these options, is this a good idea, does this make sense, is this best practice, compare these approaches, is there a better way."
 ---
 
-# Evaluate
+# Evaluate Options
 
 Give an honest, evidence-based evaluation of the current options, a clear verdict on whether they make sense in the real world, and a better option if there is one.
 
