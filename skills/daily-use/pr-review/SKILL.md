@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: "Review a GitHub PR: explain what/why/how, flag explicit errors and structural concerns without nitpicking, and approve simple PRs once the user gives the go-ahead. Use when asked to: review a PR, look at a PR, check a pull request, or given a GitHub PR URL/number."
+description: "Review a GitHub PR: explain what/why/how, flag explicit errors and structural concerns without nitpicking, check that fixes reach their target and meet its requirements, and approve simple PRs once the user gives the go-ahead. Use when asked to: review a PR, look at a PR, check a pull request, or given a GitHub PR URL/number."
 ---
 
 # PR Review
@@ -51,6 +51,7 @@ Feed anything deleted, archived, deprecated or near end-of-life into the review 
 - **Don't be picky.** No style nits, naming bikesheds, or personal preferences.
 - **Find explicit errors.** Bugs, broken logic, wrong config values, missing pieces that will fail, security holes, things that won't work as intended.
 - **Leave optional things alone.** If something could be done differently but works fine, don't mention it.
+- **Check the fix against its target.** If the PR is a fix or solution, first work out the target: what it must achieve and the requirements it must keep. Then judge whether the change reaches that target and meets every requirement. If it doesn't, or a better way exists, flag it and say what it is. For example, a CPU alert fires because of an app bug that will be fixed later. The target is to stop the noise until the fix ships, and the alert must still catch real CPU problems. Raising the threshold stops the noise but breaks that requirement; muting the alert until the fix ships meets both.
 - **Raise structural concerns.** If the result looks fine but the structure, approach, or placement feels off (wrong layer, duplicated logic, hard-to-maintain design, surprising side effects), definitely flag it.
 - **Flag outdated or soon-to-break choices.** Code that works today but is already behind, or will stop working soon, is worth raising. For example:
   - **Old way, modern way exists**: a legacy API, pattern or config style where the tool now recommends a replacement (a deprecated Terraform argument or resource, a Kubernetes `apiVersion` with a newer GA version, old GitHub Actions syntax).
