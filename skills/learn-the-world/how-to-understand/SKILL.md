@@ -1,11 +1,11 @@
 ---
 name: how-to-understand
-description: "Help understand the concept, config, setting or feature discussed in the current conversation: what it's for, and what happens with it versus without it, using one simple real-world example. Use when asked: help me understand this, what is this for, why do we need this, what does this config do, what if we remove it, explain this concept."
+description: "Help understand the concept, config, setting or feature discussed in the current conversation. For a concept: what it is, why it's needed and how it works. For a config or setting: what it is and what happens with it versus without it. Uses one simple real-world example. Use when asked: help me understand this, what is this for, why do we need this, what does this config do, what if we remove it, explain this concept."
 ---
 
 # How To Understand
 
-Explain why the thing exists by showing what it's for and what changes when it's there or not.
+Explain why the thing exists: for a concept, what it is, why it's needed and how it works; for a config, what changes when it's there or not.
 
 ## 1. Identify the subject
 
@@ -19,27 +19,44 @@ Use what's already in the conversation first. Get more context only when it's ne
 - **In a repo:** read the config or code where it's set, so the explanation matches how it's used here.
 - **External tool/library:** check the official docs for its actual behavior and default value rather than relying on memory.
 
-"Without it" means the default behavior when it's unset or removed. Confirm that default; don't guess. If it can't be confirmed, say so.
+For a config, "without it" means the default behavior when it's unset or removed. Confirm that default; don't guess. If it can't be confirmed, say so.
 
 ## 3. Write the explanation
 
-Use this structure:
+Pick the format by the kind of subject. If it's both (e.g. a feature you turn on with a config), use the config format.
+
+### Concept or knowledge
+
+For an idea, pattern, protocol or term (e.g. idempotency, eventual consistency, mTLS):
 
 ```
-**What it's for:** <one or two sentences: the problem it solves>
+**What it is:** <one or two sentences, plain words>
 
-|                | With it          | Without it        |
-|----------------|------------------|-------------------|
-| <aspect 1>     | <what happens>   | <what happens>    |
-| <aspect 2>     | ...              | ...               |
+**Why it's needed:** <the problem it solves, and what goes wrong without it>
 
-**Example:** <a short, concrete scenario, ideally from the user's own context, walking through what happens with it and without it>
+**How it works:** <the core mechanism in 2–4 short steps or sentences>
 
-**Analogy:** <one line comparing it to an everyday real-world thing, only if it makes the idea clearer>
+**Example:** <a short, concrete scenario, ideally from the user's own context>
+
+**Analogy:** <one line comparing it to an everyday thing, only if it makes the idea clearer>
+```
+
+### Config, setting or feature
+
+For something you set, enable or remove (e.g. a Terraform argument, a k8s field, a feature flag):
+
+```
+**What it is:** <one or two sentences: what it controls and the problem it solves>
+
+|                | With it          | Without it (default) |
+|----------------|------------------|----------------------|
+| <aspect 1>     | <what happens>   | <what happens>       |
+| <aspect 2>     | ...              | ...                  |
+
+**Example:** <the same scenario twice, once with it and once without, so the difference is obvious>
 ```
 
 - Keep the table to 2–4 rows: only the differences that matter (behavior, failure mode, cost, security, performance).
-- The example shows the same situation twice: once with it, once without, so the difference is obvious.
 - Use real-looking names and values (prefer the user's services, envs, configs), not `foo`/`bar`.
 
 ## Style
