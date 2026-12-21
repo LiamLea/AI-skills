@@ -1,6 +1,6 @@
 ---
 name: explore-summarize
-description: "Given a URL (web page, Slack thread, or Jira ticket), fetch it, follow all links found in it, and produce a cited summary shaped to the content: an incident timeline (as an Artifact), a discussion summary (topic, conclusion, open items) or the key points of a long text. Use when asked to: summarize a link, explore a URL, research a page and its links."
+description: "Given a URL (web page, Slack thread, Jira ticket or GitHub PR), fetch it, follow all links found in it (for a merged PR, also the latest base branch), and produce a cited summary shaped to the content: an incident timeline (as an Artifact), a discussion summary (topic, conclusion, open items) or the key points of a long text. Use when asked to: summarize a link, explore a URL, research a page and its links."
 ---
 
 # Explore & Summarize
@@ -22,8 +22,20 @@ description: "Given a URL (web page, Slack thread, or Jira ticket), fetch it, fo
 
 1. WebFetch the URL; extract content and all links
 2. Skip: nav/footer, auth pages, social profiles, file downloads, `#anchor`-only links; cap at 20 links per page
-3. WebFetch each included link; follow their links one level deeper with the same rules
+3. WebFetch each included link; follow their links one level deeper with the same rules (GitHub PRs: use the PR steps below instead)
 4. If a fetch fails, skip and note it
+
+## If a GitHub PR is found (`github.com/<owner>/<repo>/pull/<n>`, as the root URL or anywhere above)
+
+Use `gh`, not WebFetch (private repos fail). Keep only what relates to the topic being explored.
+
+1. `gh pr view <url> --json title,body,state,mergedAt,baseRefName,files,comments,reviews` — the why, the decisions and the discussion
+2. `gh pr diff <url>` plus review comments (`gh api repos/<owner>/<repo>/pulls/<n>/comments`) — what changed, and what reviewers raised
+3. If the PR is **merged**, the PR is a snapshot; read the latest base branch for the current state:
+   - Read the changed files (and code they reference that relates to the topic) on the base branch: `gh api repos/<owner>/<repo>/contents/<path>?ref=<base>` (`-H "Accept: application/vnd.github.raw"`)
+   - Find later commits to those files: `gh api "repos/<owner>/<repo>/commits?sha=<base>&path=<path>&since=<mergedAt>"`; open follow-up PRs or reverts that change the picture
+   - In the summary, say what is current versus what the PR originally did
+4. If the PR is open or closed unmerged, say so; its changes are not live
 
 ## Output
 
@@ -63,6 +75,7 @@ Plain markdown in the chat:
 Cite inline and end with a **References** list.
 - Jira: cite as `[TICKET-123 title](jira-url)`
 - Slack: cite as `[#channel @author](slack-url)`
+- GitHub: cite as `[repo#123 title](pr-url)`, and files on the base branch as `[path@branch](blob-url)`
 - Web: cite as `[title](url)`
 - Consolidate duplicate info across sources rather than repeating it
 - State how many links were found vs. followed
