@@ -13,6 +13,7 @@ Go from a problem to one recommended solution: know exactly what must be achieve
 - **Best practice, not brainstorming.** Options come from vendor guidance, official docs and what teams commonly run in production, cited. Don't pad the list with weak or invented options.
 - **Fit the real context.** Use the facts of this situation (existing stack, scale, team, budget, constraints), not an idealised greenfield.
 - **End with one pick.** Not "it depends", unless one specific missing fact decides it; then name that fact.
+- **Clear and concise.** Answer first. Say each fact once. Keep only what changes the decision; cut background the reader already knows.
 
 ## 1. Figure out the target and requirements
 
@@ -28,12 +29,10 @@ Go from a problem to one recommended solution: know exactly what must be achieve
 - Research how this is solved in practice: official docs and vendor guidance (e.g. AWS Well-Architected, Kubernetes docs, OWASP), what's already in the stack, and common production patterns.
 - Prefer, in this order: something the stack already provides → an official / managed option → a widely used open-source option → building it yourself.
 - Keep 2–4 options that meet every must-have.
-- Explain how each option works, so the reader can judge it without looking it up:
-  - **Components:** what it adds or uses (services, agents, stores, config), named as the vendor names them.
-  - **Mechanism:** what happens step by step when it does its job (e.g. pod starts → gets a projected token → STS swaps it for temporary credentials → SDK uses them).
+- Explain how each option works, so the reader can judge it without looking it up, in 3 lines:
+  - **How it works:** the components (named as the vendor names them) and the mechanism as one arrow chain (e.g. pod starts → projected token → STS swaps it for temporary credentials → SDK uses them).
   - **What we'd run:** what we set up and operate day to day, in this context.
   - **Source:** the doc or guide it comes from, linked.
-  - Keep it to a short paragraph or 3–5 bullets per option; add a small diagram (draw-data-flow) when the mechanism is hard to follow in text.
 - Name any well-known option you dropped and the must-have it fails, in one line each, so the user can see it was considered.
 
 ## 3. Compare the options with evaluate-options
@@ -42,12 +41,14 @@ Run the **evaluate-options** skill on the shortlist, using the target, requireme
 
 If that skill isn't available, do the same comparison inline: rate each option Good / OK / Poor per aspect with an evidence-based reason, and call out deal-breakers.
 
+In the report, keep only the aspects where the options differ or that decide the pick, and one short reason (under ~10 words) per cell. Fold the rest into one line: "Equal on: <aspects>".
+
 ## 4. Give the recommendation
 
-- Pick one option and say why it wins against the target and must-haves, using the strongest 2–3 reasons from the comparison.
+- Pick one option and say why it wins against the target and must-haves, using the strongest 2–3 reasons from the comparison, one line each.
 - Say what it costs you: the main trade-off accepted versus the runner-up.
 - Name the runner-up and the one condition under which it would be the better pick, only if that condition is realistic in this context.
-- List concrete next steps to adopt it.
+- List up to 5 concrete next steps to adopt it.
 
 ## 5. Draw the data flow (when it helps)
 
@@ -72,13 +73,12 @@ In the chat, give the Artifact link with a 2–3 line summary: the pick, why, an
 **Target:** <one sentence>
 **Must-haves:** <list>
 **Nice-to-haves:** <list>
-**Context:** <key facts that drive the choice>
+**Context:** <only the facts that drive the choice>
 
 **Options (best practice)**
 - A: <name>
-  - Components: <what it adds or uses>
-  - How it works: <step by step>
-  - What we'd run: <setup and day-to-day operation>
+  - How it works: <components, as an arrow chain>
+  - What we'd run: <one line>
   - Source: <link>
 - B: ...
 - Dropped: <option> — fails <must-have>
@@ -88,13 +88,13 @@ In the chat, give the Artifact link with a 2–3 line summary: the pick, why, an
 **Comparison** (from evaluate-options)
 | Aspect | A | B |
 |---|---|---|
-| Security | Good — <reason> | OK — <reason> |
+| Security | Good — <short reason> | OK — <short reason> |
 | ... | ... | ... |
 
-**Deal-breakers:** <any, or "None">
+Equal on: <aspects> · Deal-breakers: <any; omit if none>
 
-**Why <pick>:** <2–3 reasons>
-**Trade-off accepted:** <what you give up vs the runner-up>
+**Why <pick>:** <2–3 one-line reasons>
+**Trade-off:** <what you give up vs the runner-up>
 **Runner-up:** <option, and when it would win — if realistic>
 
 **Next steps**
@@ -105,7 +105,10 @@ In the chat, give the Artifact link with a 2–3 line summary: the pick, why, an
 
 ## Style
 
-- Concise and straight to the point: no preamble, no hedging, no flattery.
+- Concise and straight to the point: no preamble, no hedging, no flattery, no recap at the end.
+- Short sentences and bullets over paragraphs; one idea per line.
+- Plain words: define a term once if the reader may not know it, then use it the same way throughout.
+- Leave out empty sections (e.g. no Nice-to-haves, nothing Unconfirmed) instead of writing "None".
 - Concrete over generic: named services, rough numbers, file paths, doc links.
 - Write in the language the user has been using.
 - Publish only the Artifact. Don't change files or post anything elsewhere (Slack, Jira, PRs).
