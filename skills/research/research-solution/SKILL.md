@@ -45,9 +45,9 @@ In the report, keep only the aspects where the options differ or that decide the
 
 ## 4. Give the recommendation
 
-- Pick one option and say why it wins against the target and must-haves, using the strongest 2–3 reasons from the comparison, one line each.
-- Say what it costs you: the main trade-off accepted versus the runner-up.
-- Name the runner-up and the one condition under which it would be the better pick, only if that condition is realistic in this context.
+- **Why this option:** pick one and give the strongest 2–3 reasons it wins against the target and must-haves, one line each, each tied to a fact from the comparison.
+- **Why not the others:** for every other shortlisted option, one line with the deciding reason it lost (the must-have it barely meets, the aspect it is Poor on, the cost it adds). Name the one condition under which it would win, only if that condition is realistic in this context.
+- **Trade-off:** what the pick costs you versus the closest other option.
 - List up to 5 concrete next steps to adopt it.
 
 ## 5. Draw the data flow (when it helps)
@@ -58,17 +58,27 @@ When the options change how data or requests move (new components, stores, integ
 
 Publish the report as an Artifact, using the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
 
-- Recommendation at the top, so a reader gets the answer first.
+- Recommendation at the top, so a reader gets the answer first; "Why <pick>" and "Why not the others" right after it, side by side, so the choice reads clearly without the table.
 - Comparison as a real table; colour Good / OK / Poor ratings so the winner stands out.
 - Data flow diagram (if any) after the options, before the comparison.
 - Cite sources as links.
 
-In the chat, give the Artifact link with a 2–3 line summary: the pick, why, and the main trade-off.
+In the chat, give the Artifact link with a 2–3 line summary: the pick, why, and why not the closest other option.
 
 ## Output format
 
 ```
-**Recommendation:** <option — one line on why>
+**Recommendation:** <option>
+
+**Why <pick>**
+- <reason, tied to a fact from the comparison>
+- <reason>
+
+**Why not the others**
+- <B>: <deciding reason it lost> — would win if <condition, only if realistic>
+- <C>: <deciding reason it lost>
+
+**Trade-off:** <what the pick costs you vs the closest other option>
 
 **Target:** <one sentence>
 **Must-haves:** <list>
@@ -92,10 +102,6 @@ In the chat, give the Artifact link with a 2–3 line summary: the pick, why, an
 | ... | ... | ... |
 
 Equal on: <aspects> · Deal-breakers: <any; omit if none>
-
-**Why <pick>:** <2–3 one-line reasons>
-**Trade-off:** <what you give up vs the runner-up>
-**Runner-up:** <option, and when it would win — if realistic>
 
 **Next steps**
 1. ...
