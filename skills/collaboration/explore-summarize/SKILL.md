@@ -31,11 +31,9 @@ Use `gh`, not WebFetch (private repos fail). Keep only what relates to the topic
 
 1. `gh pr view <url> --json title,body,state,mergedAt,baseRefName,files,comments,reviews` — the why, the decisions and the discussion
 2. `gh pr diff <url>` plus review comments (`gh api repos/<owner>/<repo>/pulls/<n>/comments`) — what changed, and what reviewers raised
-3. If the PR is **merged**, the PR is a snapshot; read the latest base branch for the current state:
+3. If the PR is **merged**, also read the latest base branch to find all related context:
    - Read the changed files (and code they reference that relates to the topic) on the base branch: `gh api repos/<owner>/<repo>/contents/<path>?ref=<base>` (`-H "Accept: application/vnd.github.raw"`)
-   - Find later commits to those files: `gh api "repos/<owner>/<repo>/commits?sha=<base>&path=<path>&since=<mergedAt>"`; open follow-up PRs or reverts that change the picture
-   - In the summary, say what is current versus what the PR originally did
-4. If the PR is open or closed unmerged, say so; its changes are not live
+   - Find later commits to those files: `gh api "repos/<owner>/<repo>/commits?sha=<base>&path=<path>&since=<mergedAt>"`; open follow-up PRs on the topic
 
 ## Output
 
