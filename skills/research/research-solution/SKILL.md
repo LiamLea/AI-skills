@@ -1,6 +1,6 @@
 ---
 name: research-solution
-description: "Research a solution for the problem or need in the current conversation: pin down the target and requirements, list the best-practice options that meet them, compare those options with the evaluate-options skill, and give one clear recommendation. Use when asked to: research a solution, find the best way to do X, what are the options for X, how should we solve this, what's best practice for X, recommend an approach."
+description: "Research a solution for the problem or need in the current conversation: pin down the target and requirements, list the best-practice options that meet them, compare those options with the evaluate-options skill, and give one clear recommendation, published as an Artifact (with a data flow diagram from the draw-data-flow skill when the options change how data moves). Use when asked to: research a solution, find the best way to do X, what are the options for X, how should we solve this, what's best practice for X, recommend an approach."
 ---
 
 # Research Solution
@@ -27,7 +27,13 @@ Go from a problem to one recommended solution: know exactly what must be achieve
 
 - Research how this is solved in practice: official docs and vendor guidance (e.g. AWS Well-Architected, Kubernetes docs, OWASP), what's already in the stack, and common production patterns.
 - Prefer, in this order: something the stack already provides → an official / managed option → a widely used open-source option → building it yourself.
-- Keep 2–4 options that meet every must-have. For each, give one sentence on how it works and the source it comes from.
+- Keep 2–4 options that meet every must-have.
+- Explain how each option works, so the reader can judge it without looking it up:
+  - **Components:** what it adds or uses (services, agents, stores, config), named as the vendor names them.
+  - **Mechanism:** what happens step by step when it does its job (e.g. pod starts → gets a projected token → STS swaps it for temporary credentials → SDK uses them).
+  - **What we'd run:** what we set up and operate day to day, in this context.
+  - **Source:** the doc or guide it comes from, linked.
+  - Keep it to a short paragraph or 3–5 bullets per option; add a small diagram (draw-data-flow) when the mechanism is hard to follow in text.
 - Name any well-known option you dropped and the must-have it fails, in one line each, so the user can see it was considered.
 
 ## 3. Compare the options with evaluate-options
@@ -43,6 +49,21 @@ If that skill isn't available, do the same comparison inline: rate each option G
 - Name the runner-up and the one condition under which it would be the better pick, only if that condition is realistic in this context.
 - List concrete next steps to adopt it.
 
+## 5. Draw the data flow (when it helps)
+
+When the options change how data or requests move (new components, stores, integrations, network paths), run the **draw-data-flow** skill on the recommended option, and on the current setup too if the change is easier to see side by side. Put the diagram in the Artifact (always the Artifact version, even for simple flows). Skip it for choices that don't change the flow (e.g. picking a library or a setting).
+
+## 6. Publish the Artifact
+
+Publish the report as an Artifact, using the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
+
+- Recommendation at the top, so a reader gets the answer first.
+- Comparison as a real table; colour Good / OK / Poor ratings so the winner stands out.
+- Data flow diagram (if any) after the options, before the comparison.
+- Cite sources as links.
+
+In the chat, give the Artifact link with a 2–3 line summary: the pick, why, and the main trade-off.
+
 ## Output format
 
 ```
@@ -54,9 +75,15 @@ If that skill isn't available, do the same comparison inline: rate each option G
 **Context:** <key facts that drive the choice>
 
 **Options (best practice)**
-- A: <how it works> — <source>
-- B: <how it works> — <source>
+- A: <name>
+  - Components: <what it adds or uses>
+  - How it works: <step by step>
+  - What we'd run: <setup and day-to-day operation>
+  - Source: <link>
+- B: ...
 - Dropped: <option> — fails <must-have>
+
+**Data flow** (from draw-data-flow, if relevant): <diagram of the recommended option, and current setup if useful>
 
 **Comparison** (from evaluate-options)
 | Aspect | A | B |
@@ -81,4 +108,4 @@ If that skill isn't available, do the same comparison inline: rate each option G
 - Concise and straight to the point: no preamble, no hedging, no flattery.
 - Concrete over generic: named services, rough numbers, file paths, doc links.
 - Write in the language the user has been using.
-- Output as plain markdown in the chat. Don't change files or post anything.
+- Publish only the Artifact. Don't change files or post anything elsewhere (Slack, Jira, PRs).
