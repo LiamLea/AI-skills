@@ -33,7 +33,9 @@ Use `gh`, not WebFetch (private repos fail). Keep only what relates to the topic
 2. `gh pr diff <url>` plus review comments (`gh api repos/<owner>/<repo>/pulls/<n>/comments`) — what changed, and what reviewers raised
 3. If the PR is **merged**, also read the latest base branch to find all related context:
    - Read the changed files (and code they reference that relates to the topic) on the base branch: `gh api repos/<owner>/<repo>/contents/<path>?ref=<base>` (`-H "Accept: application/vnd.github.raw"`)
-   - Find later commits to those files: `gh api "repos/<owner>/<repo>/commits?sha=<base>&path=<path>&since=<mergedAt>"`; open follow-up PRs on the topic
+   - Find later commits to those files: `gh api "repos/<owner>/<repo>/commits?sha=<base>&path=<path>&since=<mergedAt>"`
+   - Find the PR of each related commit: `gh api repos/<owner>/<repo>/commits/<sha>/pulls`
+   - Read those PRs with steps 1–2 for more context
 
 ## Output
 
