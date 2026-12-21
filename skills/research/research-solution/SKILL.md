@@ -27,7 +27,13 @@ Go from a problem to one recommended solution: know exactly what must be achieve
 
 - Research how this is solved in practice: official docs and vendor guidance (e.g. AWS Well-Architected, Kubernetes docs, OWASP), what's already in the stack, and common production patterns.
 - Prefer, in this order: something the stack already provides → an official / managed option → a widely used open-source option → building it yourself.
-- Keep 2–4 options that meet every must-have. For each, give one sentence on how it works and the source it comes from.
+- Keep 2–4 options that meet every must-have.
+- Explain how each option works, so the reader can judge it without looking it up:
+  - **Components:** what it adds or uses (services, agents, stores, config), named as the vendor names them.
+  - **Mechanism:** what happens step by step when it does its job (e.g. pod starts → gets a projected token → STS swaps it for temporary credentials → SDK uses them).
+  - **What we'd run:** what we set up and operate day to day, in this context.
+  - **Source:** the doc or guide it comes from, linked.
+  - Keep it to a short paragraph or 3–5 bullets per option; add a small diagram (draw-data-flow) when the mechanism is hard to follow in text.
 - Name any well-known option you dropped and the must-have it fails, in one line each, so the user can see it was considered.
 
 ## 3. Compare the options with evaluate-options
@@ -69,8 +75,12 @@ In the chat, give the Artifact link with a 2–3 line summary: the pick, why, an
 **Context:** <key facts that drive the choice>
 
 **Options (best practice)**
-- A: <how it works> — <source>
-- B: <how it works> — <source>
+- A: <name>
+  - Components: <what it adds or uses>
+  - How it works: <step by step>
+  - What we'd run: <setup and day-to-day operation>
+  - Source: <link>
+- B: ...
 - Dropped: <option> — fails <must-have>
 
 **Data flow** (from draw-data-flow, if relevant): <diagram of the recommended option, and current setup if useful>
