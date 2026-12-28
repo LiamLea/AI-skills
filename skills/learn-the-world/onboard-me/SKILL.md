@@ -1,25 +1,25 @@
 ---
 name: onboard-me
-description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
+description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
 ---
 
 # Onboard Me
 
 Take the user from knowing nothing about the topic to being able to follow it and join the discussion.
 
-For a single concept or config, `how-to-understand` is enough. Use this skill when the user needs the whole picture.
+For a quick explanation of one concept or config, `how-to-understand` is enough. Use this skill when the user needs the whole picture: the background, the problem and the alternatives too.
 
 ## 1. Identify the subject
 
-- Work out the subject from the conversation: a discussion, ticket, incident, proposal, system or project. If the user named one, use that.
-- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
+- Work out the subject from the conversation: a discussion, ticket, incident, proposal, concept, technique, system or project. If the user named one, use that.
+- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else, including a concept or technique). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
 - If it's unclear which subject is meant, ask in one line before going further.
 
 ## 2. Gather context
 
 Use what's already in the conversation first, then fill the gaps.
 
-**Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open.
+**Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open. For a concept or technique, check the official docs or source rather than relying on memory, and look for how the user's own repos use it.
 
 **Project:** always explore it; don't explain from the name or README alone.
 
@@ -34,7 +34,9 @@ Where docs and code disagree, trust the code and say so. Don't invent background
 
 ## 3. Write the explanation
 
-Go from the big picture to the details, and define each term before using it.
+**Publish it as an Artifact by default.** Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it. Answer in the chat only when a few sentences are enough to explain the whole subject; then skip the formats below.
+
+Go from the big picture to the details, and define each term before using it. Use these formats for the page:
 
 ### Topic
 
@@ -52,6 +54,16 @@ Go from the big picture to the details, and define each term before using it.
 
 **Example:** <one concrete scenario that shows the problem>
 ```
+
+For a **concept or technique**, replace **Where it stands** with:
+
+```
+**How it works:** <the core mechanism in a few steps>
+
+**When to use it:** <where it fits, where it doesn't, and the main alternatives>
+```
+
+For a **technique** (something the user would apply, e.g. blue-green deployment), also follow the `how-to-use` skill and use its walkthrough in place of **Example**. Put it in the same Artifact.
 
 ### Project
 
@@ -78,13 +90,13 @@ Go from the big picture to the details, and define each term before using it.
 
 ## 4. Draw it when it helps
 
-Use the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
+Follow the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
 
-For a project, draw the architecture overview directly in the chat as a small box-and-arrow diagram, and use `draw-data-flow` for the business flow if it's complex.
+Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately. For a project, always draw the architecture overview, and draw the business flow too if it's complex.
 
-## 5. Offer the next step
+## 5. Reply in the chat
 
-End with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
+With an Artifact, reply with only its link and the **In short** lines; don't repeat the page. Either way, end with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
 
 ## Style
 
@@ -93,4 +105,4 @@ End with one line naming the 2–3 parts most worth digging into next, so the us
 - Explain *why* something exists before *how* it works.
 - Use the real names from the code, docs or discussion, so the user recognizes them later.
 - Write in the language the user has been using.
-- Output as plain markdown in the chat, except for diagrams that `draw-data-flow` publishes. Don't change any code or infra.
+- Don't change any code or infra; this is for explanation only.
