@@ -1,6 +1,6 @@
 ---
 name: onboard-me
-description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
+description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
 ---
 
 # Onboard Me
@@ -34,7 +34,9 @@ Where docs and code disagree, trust the code and say so. Don't invent background
 
 ## 3. Write the explanation
 
-Go from the big picture to the details, and define each term before using it.
+**Publish it as an Artifact by default.** Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it. Answer in the chat only when a few sentences are enough to explain the whole subject; then skip the formats below.
+
+Go from the big picture to the details, and define each term before using it. Use these formats for the page:
 
 ### Topic
 
@@ -78,13 +80,13 @@ Go from the big picture to the details, and define each term before using it.
 
 ## 4. Draw it when it helps
 
-Use the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
+Follow the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
 
-For a project, draw the architecture overview directly in the chat as a small box-and-arrow diagram, and use `draw-data-flow` for the business flow if it's complex.
+Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately. For a project, always draw the architecture overview, and draw the business flow too if it's complex.
 
-## 5. Offer the next step
+## 5. Reply in the chat
 
-End with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
+With an Artifact, reply with only its link and the **In short** lines; don't repeat the page. Either way, end with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
 
 ## Style
 
@@ -93,4 +95,4 @@ End with one line naming the 2–3 parts most worth digging into next, so the us
 - Explain *why* something exists before *how* it works.
 - Use the real names from the code, docs or discussion, so the user recognizes them later.
 - Write in the language the user has been using.
-- Output as plain markdown in the chat, except for diagrams that `draw-data-flow` publishes. Don't change any code or infra.
+- Don't change any code or infra; this is for explanation only.
