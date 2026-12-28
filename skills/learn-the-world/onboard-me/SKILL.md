@@ -1,0 +1,96 @@
+---
+name: onboard-me
+description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
+---
+
+# Onboard Me
+
+Take the user from knowing nothing about the topic to being able to follow it and join the discussion.
+
+For a single concept or config, `how-to-understand` is enough. Use this skill when the user needs the whole picture.
+
+## 1. Identify the subject
+
+- Work out the subject from the conversation: a discussion, ticket, incident, proposal, system or project. If the user named one, use that.
+- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
+- If it's unclear which subject is meant, ask in one line before going further.
+
+## 2. Gather context
+
+Use what's already in the conversation first, then fill the gaps.
+
+**Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open.
+
+**Project:** always explore it; don't explain from the name or README alone.
+
+1. **Purpose:** README, docs, design docs, `CLAUDE.md`/`AGENTS.md`.
+2. **Shape:** top-level directories, entry points (`main`, routes, consumers, cron jobs), build and deploy config.
+3. **Dependencies:** databases, queues, caches, other services and third parties, from the config, manifests or client constructors.
+4. **Business flow:** find the main thing users do with it, then follow that one flow through the code from start to end.
+
+For a large codebase, delegate the exploration to a subagent and keep only the findings.
+
+Where docs and code disagree, trust the code and say so. Don't invent background, reasons or components: mark anything inferred as `(unverified)`.
+
+## 3. Write the explanation
+
+Go from the big picture to the details, and define each term before using it.
+
+### Topic
+
+```
+**In short:** <one or two sentences: what this is about and why it matters>
+
+**Background:** <what exists today and how it got here, only what's needed to follow the problem>
+
+**Key terms**
+- <term>: <plain-words meaning>
+
+**The problem:** <what's wrong or needed, who is affected, what happens if nothing is done>
+
+**Where it stands:** <what's been decided or tried, what's still open>
+
+**Example:** <one concrete scenario that shows the problem>
+```
+
+### Project
+
+```
+**In short:** <what the project does, for whom, and the problem it solves>
+
+**Key terms**
+- <business or technical term>: <plain-words meaning>
+
+**Architecture**
+<overview diagram>
+- <component>: <what it's responsible for> (<directory or file>)
+
+**Business flow:** <the main flow, named by what the user achieves, e.g. "A customer places an order">
+1. <who does what, and what happens in business terms> — <component> (<file:line>)
+2. ...
+
+**Where to start reading:** <3–5 files or docs, in order, and what each one teaches>
+```
+
+- **Architecture** is the overview: the 3–8 main components, how they connect and what they depend on. Leave out internal classes and helpers.
+- **Business flow** is told from the user's or business's side first, and the code second. Cover the main flow; list other important flows in one line each.
+- Drop any section that has nothing useful to say.
+
+## 4. Draw it when it helps
+
+Use the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
+
+For a project, draw the architecture overview directly in the chat as a small box-and-arrow diagram, and use `draw-data-flow` for the business flow if it's complex.
+
+## 5. Offer the next step
+
+End with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
+
+## Style
+
+- Clear and concise: it should be readable in about 5 minutes. Depth comes from follow-up questions.
+- Assume no prior knowledge: spell out acronyms and avoid unexplained jargon, but don't talk down.
+- Explain *why* something exists before *how* it works.
+- Use the real names from the code, docs or discussion, so the user recognizes them later.
+- Write in the language the user has been using.
+- Output as plain markdown in the chat, except for diagrams that `draw-data-flow` publishes. Don't change any code or infra.
