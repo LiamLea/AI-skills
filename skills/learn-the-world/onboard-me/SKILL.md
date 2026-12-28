@@ -7,19 +7,19 @@ description: "Onboard the user to the topic or project discussed in the current 
 
 Take the user from knowing nothing about the topic to being able to follow it and join the discussion.
 
-For a single concept or config, `how-to-understand` is enough. Use this skill when the user needs the whole picture.
+For a quick explanation of one concept or config, `how-to-understand` is enough. Use this skill when the user needs the whole picture: the background, the problem and the alternatives too.
 
 ## 1. Identify the subject
 
-- Work out the subject from the conversation: a discussion, ticket, incident, proposal, system or project. If the user named one, use that.
-- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
+- Work out the subject from the conversation: a discussion, ticket, incident, proposal, concept, technique, system or project. If the user named one, use that.
+- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else, including a concept or technique). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
 - If it's unclear which subject is meant, ask in one line before going further.
 
 ## 2. Gather context
 
 Use what's already in the conversation first, then fill the gaps.
 
-**Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open.
+**Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open. For a concept or technique, check the official docs or source rather than relying on memory, and look for how the user's own repos use it.
 
 **Project:** always explore it; don't explain from the name or README alone.
 
@@ -54,6 +54,16 @@ Go from the big picture to the details, and define each term before using it. Us
 
 **Example:** <one concrete scenario that shows the problem>
 ```
+
+For a **concept or technique**, replace **Where it stands** with:
+
+```
+**How it works:** <the core mechanism in a few steps>
+
+**When to use it:** <where it fits, where it doesn't, and the main alternatives>
+```
+
+For a **technique** (something the user would apply, e.g. blue-green deployment), also follow the `how-to-use` skill and use its walkthrough in place of **Example**. Put it in the same Artifact.
 
 ### Project
 
