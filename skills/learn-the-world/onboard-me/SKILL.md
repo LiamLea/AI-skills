@@ -103,6 +103,8 @@ With an Artifact, reply with only its link and the **In short** lines; don't rep
 - Clear and concise: it should be readable in about 5 minutes. Depth comes from follow-up questions.
 - Assume no prior knowledge: spell out acronyms and avoid unexplained jargon, but don't talk down.
 - Explain *why* something exists before *how* it works.
+- When a term, mechanism or step is hard to grasp from words alone, add a simple example right next to it: one everyday or real-project scenario, in 1–3 lines. Skip it where the explanation is already clear.
+- When comparing things, compare the essential difference, not the surface ones. Say what each one fundamentally does differently (the mechanism, the responsibility or the trade-off) and what that changes for the user, before any differences in syntax, naming or feature lists. E.g. for a queue vs. a pub/sub topic: "each message is handled by one consumer" vs. "every subscriber gets its own copy", not "SQS is polled, SNS pushes".
 - Use the real names from the code, docs or discussion, so the user recognizes them later.
 - Write in the language the user has been using.
 - Don't change any code or infra; this is for explanation only.
