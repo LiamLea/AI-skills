@@ -1,6 +1,6 @@
 ---
 name: analyze-entry-points
-description: "Map how clients get into a system: given a system name, repo, domain or other info about it, explore its infra and code, list every client-facing endpoint and its path routes, and draw every component a request goes through (DNS, CDN, WAF, load balancer, gateway, proxy) until it reaches the workload. Use when asked to: analyze entry points, list the endpoints or routes of a system, what is exposed to clients, how does a request reach this service, which components are in front of this workload, map the ingress path."
+description: "Map how clients get into a system: given a system name, repo, domain or other info about it, explore its infra and code, list every client-facing endpoint and its path routes, and draw every component a request goes through (DNS, CDN, WAF, load balancer, gateway, proxy) until it reaches the workload. Publishes the result as an Artifact. Use when asked to: analyze entry points, list the endpoints or routes of a system, what is exposed to clients, how does a request reach this service, which components are in front of this workload, map the ingress path."
 ---
 
 # Analyze Entry Points
@@ -46,7 +46,7 @@ Group routes by prefix when they share a workload and auth (`/api/orders/*`), an
 
 ## 4. Draw the request path
 
-Use the `draw-data-flow` skill to draw the flow, with the client as the start and the workload as the end. It decides whether to draw in the chat or in an Artifact.
+Use the `draw-data-flow` skill to draw the flow, with the client as the start and the workload as the end. Always draw it for the Artifact (step 5), even when the flow is simple.
 
 Draw every component in between, in order, by its real name. Include the ones that are easy to miss: WAF, TLS termination, auth proxy, sidecar, k8s Service.
 
@@ -54,7 +54,7 @@ Draw every component in between, in order, by its real name. Include the ones th
 - Branch where routing splits, and label each branch with its host or path.
 - Label an arrow with protocol and port only where it changes, e.g. where TLS ends.
 
-Example of what the diagram should show:
+Example of what the diagram should show (in the Artifact, draw it as inline SVG):
 
 ```
 (Browser / App)
@@ -72,7 +72,14 @@ Example of what the diagram should show:
    |-- /admin/* --> [Service: shop-admin] --> [Deployment: shop-admin]
 ```
 
-If the diagram goes in an Artifact, put the whole output below in the same Artifact, and reply in the chat with only the link and the **In short** lines.
+## 5. Publish the Artifact
+
+Always publish the result as one Artifact, with the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
+
+- Put the diagram in the same Artifact; don't publish it separately.
+- Use real tables, and colour **Access** so public endpoints stand out.
+
+In the chat, reply with only the link and the **In short** lines.
 
 ## Output format
 
