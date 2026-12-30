@@ -48,6 +48,10 @@ Where docs and code disagree, trust the code and say so. Don't invent background
 
 **Publish it as an Artifact by default.** Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it. Answer in the chat only when a few sentences are enough to explain the whole subject; then skip the formats below.
 
+**Output path:** title the Artifact `system/<system_name>/<artifact_name>` for a system, or `onboarding/<artifact_name>` for a topic or project (e.g. `system/shop/onboarding`). Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
 Go from the big picture to the details, and define each term before using it. Use these formats for the page:
 
 ### Topic

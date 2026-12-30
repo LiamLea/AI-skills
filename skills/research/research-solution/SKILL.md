@@ -58,6 +58,10 @@ When the options change how data or requests move (new components, stores, integ
 
 Publish the report as an Artifact, using the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
 
+**Output path:** title the Artifact `research/<artifact_name>` (e.g. `research/log-retention`). Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
 - Recommendation at the top, so a reader gets the answer first; "Why <pick>" and "Why not the others" right after it, side by side, so the choice reads clearly without the table.
 - Comparison as a real table; colour Good / OK / Poor ratings so the winner stands out.
 - Data flow diagram (if any) after the options, before the comparison.

@@ -9,7 +9,11 @@ Produces an interactive HTML call-chain report for the target codebase.
 
 ## Workflow
 
-### First run (no previous artifact URL)
+**Output path:** title the Artifact `system/<repo_name>/api-call-chain` (e.g. `system/example-repo/api-call-chain`). Artifacts have no folders, so the path is the title.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, follow the incremental re-run below. Otherwise do a first run.
+
+### First run (no existing artifact)
 
 1. **Determine target** — Always prefer the remote GitHub URL. If the user provides one, use it directly. If not, derive it from the repo name: `https://github.com/theplant/<repo>`. Only fall back to a local path if the remote is genuinely unavailable, and confirm with the user first.
 2. **Discover APIs** — Find all route/handler registrations. Detect the language/framework from project files and search accordingly.
@@ -19,12 +23,12 @@ Produces an interactive HTML call-chain report for the target codebase.
 6. **Build the call graph JSON** — Assemble `DATA` following the schema below (include `commit`).
 7. **Render the report** — Read the template from `assets/report-template.html` (in the same skill directory), replace the literal token `CALL_GRAPH_DATA` with your JSON, then publish via the Artifact tool.
 
-### Incremental re-run (user passes a previous artifact URL)
+### Incremental re-run (an artifact exists at the output path, or the user passes its URL)
 
-1. **Fetch previous result** — `WebFetch` the URL; extract `DATA` from the `const DATA = ` line.
+1. **Fetch previous result** — Read the existing artifact; extract `DATA` from the `const DATA = ` line.
 2. **Check commit** — Run `git rev-parse HEAD`. If it matches `DATA.commit`, nothing changed — tell the user and stop.
 3. **Scope the re-analysis** — Run `git diff --name-only <DATA.commit>..HEAD`. Re-trace only endpoints (across `DATA.services[].apis[]`) whose call chain touches a changed file; keep the rest unchanged.
-4. **Rebuild and redeploy** — Merge results, update `commit` and `scanned_at`, then publish via Artifact with `url: <previous artifact URL>` to redeploy in place.
+4. **Rebuild and redeploy** — Merge results, update `commit` and `scanned_at`, then publish via Artifact with `url: <existing artifact URL>` to redeploy in place.
 
 ## Call Graph JSON Schema
 
@@ -93,6 +97,7 @@ After building the JSON:
 2. Replace the exact token `CALL_GRAPH_DATA` (appears on the line `const DATA = CALL_GRAPH_DATA;`) with the JSON object.
 3. Publish via the Artifact tool with:
    - `file_path`: scratchpad path ending in `/api-chain-report-<repo-name>.html` (e.g. `/api-chain-report-example-repo.html`)
+   - `title`: the output path, `system/<repo_name>/api-call-chain` (set the template's `<title>` to it too)
    - `favicon`: `"🔗"`
 
 ## Tips

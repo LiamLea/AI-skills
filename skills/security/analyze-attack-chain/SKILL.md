@@ -55,6 +55,10 @@ Rank the chains by impact × likelihood. Keep the ones that matter; fold the res
 
 Publish the report as an Artifact, using the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
 
+**Output path:** title the Artifact `security/<artifact_name>` (e.g. `security/ci-token-leak`). Never put a secret value in it. Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
 - Verdict at the top: severity, still exposed or not, used or not, and the top actions, so a reader gets the answer first.
 - Draw each top chain as a flow (entry → steps → impact), with the step to cut highlighted.
 - Leaked items and chains as real tables; colour severity, likelihood and status so the worst stands out.
