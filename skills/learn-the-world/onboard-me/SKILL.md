@@ -1,6 +1,6 @@
 ---
 name: onboard-me
-description: "Onboard the user to the topic, system or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a system, runs every system skill (analyze-system, analyze-entry-points), then explains the architecture from an overview perspective, how clients get in and the business flow, linking to each full report. For a project (work with an end), explains the goal, scope, plan, status and the systems it changes. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this system, explain this project, walk me through this codebase."
+description: "Onboard the user to the topic, system or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a system, runs every skill in the AI-skills `skills/system` folder, then explains the architecture from an overview perspective, how clients get in and the business flow, linking to each full report. For a project (work with an end), explains the goal, scope, plan, status and the systems it changes. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this system, explain this project, walk me through this codebase."
 ---
 
 # Onboard Me
@@ -29,13 +29,16 @@ Use what's already in the conversation first, then fill the gaps.
 **System:** always explore it; don't explain from the name or README alone.
 
 1. **Purpose:** read the README, docs, design docs and `CLAUDE.md`/`AGENTS.md` for what the system is for and its business terms.
-2. **Run every system skill** (the ones in `skills/system`), in full, including publishing its own Artifact:
-   - `analyze-system`: the internal architecture and the core business flows.
-   - `analyze-entry-points`: the client-facing endpoints, their routes and the request path to the workload.
+2. **List the system skills.** They are the folders in [skills/system](https://github.com/LiamLea/AI-skills/tree/main/skills/system). Always look them up, since more get added:
+   ```sh
+   curl -fsS https://api.github.com/repos/LiamLea/AI-skills/contents/skills/system | jq -r '.[] | select(.type == "dir") | .name'
+   ```
+   If the lookup fails, use the installed skills whose Artifact path is `system/<system_name>/...`, and say the list may be incomplete.
+3. **Run every one of them**, in full, including publishing its own Artifact.
 
 Settle the system name, boundary and environment once and use the same ones in every skill, so the reports match. Reuse what one skill found in the next instead of exploring again. For a large codebase, run the skills in parallel subagents and keep only the findings and Artifact links.
 
-If a skill isn't installed or can't finish, explore that part yourself as far as the page needs, and say which report is missing. If a skill finds nothing to report (e.g. no client-facing endpoints), say so in one line.
+If a skill isn't installed, read its `SKILL.md` from that folder and follow it. If it can't finish, explore that part yourself as far as the page needs, and say which report is missing. If a skill finds nothing to report (e.g. no client-facing endpoints), say so in one line.
 
 **Project:** read the proposal or design doc, the epic and its tickets, the PRs and the discussion threads.
 
@@ -107,7 +110,7 @@ For a **technique** (something the user would apply, e.g. blue-green deployment)
 - [<Artifact title>](<link>): <what it answers>
 ```
 
-- This page is the starting point; the system skills' reports hold the details. Summarize their findings and link to them, don't copy their tables and full diagrams.
+- This page is the starting point; the system skills' reports hold the details. Summarize their findings and link to them, don't copy their tables and full diagrams. If a report covers something the sections above don't, add a short section for it.
 - **Architecture** is the overview: the 3–8 main components, how they connect and what they depend on. Leave out internal classes and helpers.
 - **Business flow** is told from the user's or business's side first, and the code second. Cover the main flow; list other important flows in one line each.
 
