@@ -40,9 +40,10 @@ For each endpoint, find:
 
 - **Access:** Public, Restricted (IP allowlist, mTLS) or Private (VPN only).
 - **Routes:** which path goes to which workload. Rules exist at several layers (CDN behaviors, load balancer rules, gateway routes, app router), so combine them, apply the match order, and note any path rewrite.
+- **Description:** what each route is for, in one short line: what the caller does or gets there, e.g. "Create and list customer orders". Every route needs one, including static files, health checks, redirects and catch-alls. Take it from the handler code, API spec or docs, not just the path name; if only the name suggests it, mark it `(unverified)`.
 - **Auth:** what checks the caller, and at which hop.
 
-Group routes by prefix when they share a workload and auth (`/api/orders/*`), and split out the ones that differ. If a list is shortened, say how many routes were left out and where the full list is.
+Group routes by prefix when they share a workload, auth and purpose (`/api/orders/*`), and split out the ones that differ. If one line can't describe a group, split it. If a list is shortened, say how many routes were left out and where the full list is.
 
 ## 4. Draw the request path
 
@@ -96,9 +97,9 @@ In the chat, reply with only the link and the **In short** lines.
 | https://shop.example.com | Browser, app | Public | CloudFront shop-cdn | <file:line> |
 
 **Routes**
-| Endpoint | Path | Workload | Auth | Source |
-|---|---|---|---|---|
-| shop.example.com | /api/* | shop-api | JWT, checked in shop-api | <file:line> |
+| Endpoint | Path | Description | Workload | Auth | Source |
+|---|---|---|---|---|---|
+| shop.example.com | /api/orders/* | Create and list customer orders | shop-api | JWT, checked in shop-api | <file:line> |
 
 **Request path**
 <diagram>
@@ -113,6 +114,6 @@ In the chat, reply with only the link and the **In short** lines.
 ## Style
 
 - Clear and concise: the tables and the diagram carry the answer. Don't repeat them in prose.
-- Leave out empty sections and columns.
+- Leave out empty sections and columns, but never the route **Description**.
 - Use the names from the code and infra, so the user can find them.
 - Write in the language the user has been using.
