@@ -7,7 +7,7 @@ description: "Map how clients get into a system: given a system name, repo, doma
 
 Answer two questions about a system: **where can clients get in**, and **what does a request go through before it reaches the workload**.
 
-Stop at the workload. For what happens after it (databases, queues, other services), use the `draw-data-flow` skill.
+Stop at the workload: what happens behind it (databases, queues, other services) is out of scope.
 
 ## 1. Identify the system
 
@@ -46,13 +46,15 @@ Group routes by prefix when they share a workload and auth (`/api/orders/*`), an
 
 ## 4. Draw the request path
 
-Draw every component from the client to the workload, in order, by its real name. Include the ones that are easy to miss: WAF, TLS termination, auth proxy, sidecar, k8s Service.
+Use the `draw-data-flow` skill to draw the flow, with the client as the start and the workload as the end. It decides whether to draw in the chat or in an Artifact.
+
+Draw every component in between, in order, by its real name. Include the ones that are easy to miss: WAF, TLS termination, auth proxy, sidecar, k8s Service.
 
 - Endpoints that share the same path share one diagram; draw a separate one only where the components differ.
 - Branch where routing splits, and label each branch with its host or path.
 - Label an arrow with protocol and port only where it changes, e.g. where TLS ends.
 
-**Simple** (one main path, few branches): plain text in the chat, under ~100 characters wide.
+Example of what the diagram should show:
 
 ```
 (Browser / App)
@@ -70,7 +72,7 @@ Draw every component from the client to the workload, in order, by its real name
    |-- /admin/* --> [Service: shop-admin] --> [Deployment: shop-admin]
 ```
 
-**Complex** (several different paths, or too many branches to read as text): follow the `draw-data-flow` skill to draw it in an Artifact, and put the tables from the output format in the same Artifact. In the chat, give only the link and the **In short** lines.
+If the diagram goes in an Artifact, put the whole output below in the same Artifact, and reply in the chat with only the link and the **In short** lines.
 
 ## Output format
 
