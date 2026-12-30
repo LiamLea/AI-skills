@@ -1,6 +1,6 @@
 ---
 name: onboard-me
-description: "Onboard the user to the topic or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a project, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this project, walk me through this codebase."
+description: "Onboard the user to the topic, system or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a system, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. For a project (work with an end), explains the goal, scope, plan, status and the systems it changes. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this system, explain this project, walk me through this codebase."
 ---
 
 # Onboard Me
@@ -12,7 +12,12 @@ For a quick explanation of one concept or config, `how-to-understand` is enough.
 ## 1. Identify the subject
 
 - Work out the subject from the conversation: a discussion, ticket, incident, proposal, concept, technique, system or project. If the user named one, use that.
-- Decide the type: a **project** (a repo, service or system with code) or a **topic** (anything else, including a concept or technique). For a topic about one part of a project, use the topic format and explain only the parts of the project it needs.
+- Decide the type:
+  - **System**: something that keeps running or being used, with no planned end, e.g. a service, platform, app or codebase.
+  - **Project**: temporary work that ends once a specific result is delivered, e.g. a migration, an upgrade or a feature rollout.
+  - **Topic**: anything else, including a concept or technique.
+- To tell a system from a project, ask "when is it done?": a project has an answer, a system doesn't. Go by that, not by the word used: people often call a codebase or system a "project".
+- For a topic about one part of a system, use the topic format and explain only the parts of the system it needs.
 - If it's unclear which subject is meant, ask in one line before going further.
 
 ## 2. Gather context
@@ -21,7 +26,7 @@ Use what's already in the conversation first, then fill the gaps.
 
 **Topic:** read the links, tickets, threads, PRs and docs it refers to. Look for what started it, who is involved, what was decided and what is still open. For a concept or technique, check the official docs or source rather than relying on memory, and look for how the user's own repos use it.
 
-**Project:** always explore it; don't explain from the name or README alone.
+**System:** always explore it; don't explain from the name or README alone.
 
 1. **Purpose:** README, docs, design docs, `CLAUDE.md`/`AGENTS.md`.
 2. **Shape:** top-level directories, entry points (`main`, routes, consumers, cron jobs), build and deploy config.
@@ -29,6 +34,13 @@ Use what's already in the conversation first, then fill the gaps.
 4. **Business flow:** find the main thing users do with it, then follow that one flow through the code from start to end.
 
 For a large codebase, delegate the exploration to a subagent and keep only the findings.
+
+**Project:** read the proposal or design doc, the epic and its tickets, the PRs and the discussion threads.
+
+1. **Goal:** why it was started, and what must be true for it to be done.
+2. **Scope and plan:** what's in and out, the milestones, dates and owners.
+3. **Status:** what has actually shipped. Check merged PRs and the code or config, not only ticket status.
+4. **Systems it changes:** explore only the parts the project touches, enough to explain before and after.
 
 Where docs and code disagree, trust the code and say so. Don't invent background, reasons or components: mark anything inferred as `(unverified)`.
 
@@ -65,10 +77,10 @@ For a **concept or technique**, replace **Where it stands** with:
 
 For a **technique** (something the user would apply, e.g. blue-green deployment), also follow the `how-to-use` skill and use its walkthrough in place of **Example**. Put it in the same Artifact.
 
-### Project
+### System
 
 ```
-**In short:** <what the project does, for whom, and the problem it solves>
+**In short:** <what the system does, for whom, and the problem it solves>
 
 **Key terms**
 - <business or technical term>: <plain-words meaning>
@@ -86,13 +98,46 @@ For a **technique** (something the user would apply, e.g. blue-green deployment)
 
 - **Architecture** is the overview: the 3–8 main components, how they connect and what they depend on. Leave out internal classes and helpers.
 - **Business flow** is told from the user's or business's side first, and the code second. Cover the main flow; list other important flows in one line each.
-- Drop any section that has nothing useful to say.
+
+### Project
+
+```
+**In short:** <what the project delivers, for whom, and why now>
+
+**Background:** <the situation or problem that started it>
+
+**Key terms**
+- <term>: <plain-words meaning>
+
+**Done when:** <the result that ends the project>
+
+**Scope:** <what's in, and what's explicitly out>
+
+**What changes**
+<before/after diagram, when the architecture or data flow changes>
+- <system or component>: <before> → <after>
+
+**Plan and status** (as of <date>)
+| Milestone | Status | Owner | Target date |
+|---|---|---|---|
+
+**Risks and open questions:** <what could block or delay it, and what's undecided>
+
+**After it ends:** <who owns and runs what it leaves behind>
+
+**Where to start reading:** <3–5 docs, tickets or PRs, in order, and what each one teaches>
+```
+
+- Explain an affected system only as far as the project needs; offer a separate onboarding for the whole system.
+- If the end result, an owner or a date isn't defined anywhere, say so instead of guessing: a newcomer needs to know that.
+
+For every type, drop any section that has nothing useful to say.
 
 ## 4. Draw it when it helps
 
 Follow the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
 
-Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately. For a project, always draw the architecture overview, and draw the business flow too if it's complex.
+Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately. For a system, always draw the architecture overview, and draw the business flow too if it's complex. For a project that changes the architecture or data flow, draw before and after.
 
 ## 5. Reply in the chat
 
