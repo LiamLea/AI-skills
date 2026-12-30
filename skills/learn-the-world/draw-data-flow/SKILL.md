@@ -56,6 +56,12 @@ Name nodes as they're named in the code/infra, so the user can find them.
 
 **Complex → publish an Artifact.** Roughly: more than 5 nodes, several branches or parallel paths, multiple flows, boundaries, or the user wants something to share.
 
+**Output path:** title the Artifact `tmp/<artifact_name>` (e.g. `tmp/checkout-data-flow`). Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
+When another skill puts the diagram in its own Artifact, use that skill's path and don't publish the diagram separately.
+
 - Load the `artifact-design` and `artifact-diagramming` skills (or the Artifact tool's quickstart) before writing the page, and follow them.
 - Draw the diagram as inline SVG: distinct shapes for entities, processes and stores; labeled, numbered arrows; boundaries as dashed groups; a small legend.
 - Below the diagram, add a numbered step list matching the arrow numbers (what data, which protocol, and the source location, e.g. `internal/order/service.go:42`).

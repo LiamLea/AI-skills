@@ -43,6 +43,10 @@ First decide which kind of content it is, then use the matching format. Keep eve
 
 ### Incident (outage, alert, bug in prod, postmortem)
 
+**Output path:** title the Artifact `incidents/<artifact_name>` (e.g. `incidents/checkout-5xx-v1-2-3`). Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
 Publish an **Artifact** with one timeline of events and actions, in time order:
 
 | Time (JST) | Type | What happened | Why | Impact |

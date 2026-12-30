@@ -76,6 +76,10 @@ Example of what the diagram should show (in the Artifact, draw it as inline SVG)
 
 Always publish the result as one Artifact, with the output format below as its content. Load the `artifact-design` skill (or the Artifact tool's quickstart) before writing the page, and follow it.
 
+**Output path:** title the Artifact `system/<system_name>/<artifact_name>` (e.g. `system/shop/entry-points`). Artifacts have no folders, so the path is the title. Use a short kebab-case name for the subject, with no date or status, so a re-run gets the same path.
+
+**Update, don't duplicate:** before publishing, list the user's own Artifacts. If one already has this path, or is clearly the same kind of report on the same subject under an older title, read it, update it in place (same URL) and set its title to the path. Create a new one only if there is none.
+
 - Put the diagram in the same Artifact; don't publish it separately.
 - Use real tables, and colour **Access** so public endpoints stand out.
 
