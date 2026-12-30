@@ -40,7 +40,7 @@ Ask only if a missing fact blocks the investigation, all questions in one short 
 
 ## 4. Publish the report
 
-Publish the output format below as an Artifact. Keep it clear and simple: conclusion first, each fact once, only what explains the cause, impact or fix.
+Publish the output format below as an Artifact. Keep it clear and concise: conclusion first, each fact once, only what explains the cause, impact or fix.
 
 - **Title:** `operations/<artifact_name>`, a short kebab-case name with no date or status (e.g. `operations/checkout-5xx`).
 - **Update, don't duplicate:** list the user's own Artifacts first. If one already covers this issue, update it in place (same URL).
