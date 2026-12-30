@@ -1,6 +1,6 @@
 ---
 name: onboard-me
-description: "Onboard the user to the topic, system or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a system, explores the codebase and docs, then explains the architecture from an overview perspective and the business flow. For a project (work with an end), explains the goal, scope, plan, status and the systems it changes. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this system, explain this project, walk me through this codebase."
+description: "Onboard the user to the topic, system or project discussed in the current conversation, assuming they know nothing about it: the background, the problem, the key terms and the current state. For a system, runs every system skill (analyze-system, analyze-entry-points), then explains the architecture from an overview perspective, how clients get in and the business flow, linking to each full report. For a project (work with an end), explains the goal, scope, plan, status and the systems it changes. Publishes the explanation as an Artifact, unless a few sentences in the chat are enough. Use when asked to: onboard me, get me up to speed, give me the context, I'm new to this, I know nothing about this, explain this system, explain this project, walk me through this codebase."
 ---
 
 # Onboard Me
@@ -28,12 +28,14 @@ Use what's already in the conversation first, then fill the gaps.
 
 **System:** always explore it; don't explain from the name or README alone.
 
-1. **Purpose:** README, docs, design docs, `CLAUDE.md`/`AGENTS.md`.
-2. **Shape:** top-level directories, entry points (`main`, routes, consumers, cron jobs), build and deploy config.
-3. **Dependencies:** databases, queues, caches, other services and third parties, from the config, manifests or client constructors.
-4. **Business flow:** find the main thing users do with it, then follow that one flow through the code from start to end.
+1. **Purpose:** read the README, docs, design docs and `CLAUDE.md`/`AGENTS.md` for what the system is for and its business terms.
+2. **Run every system skill** (the ones in `skills/system`), in full, including publishing its own Artifact:
+   - `analyze-system`: the internal architecture and the core business flows.
+   - `analyze-entry-points`: the client-facing endpoints, their routes and the request path to the workload.
 
-For a large codebase, delegate the exploration to a subagent and keep only the findings.
+Settle the system name, boundary and environment once and use the same ones in every skill, so the reports match. Reuse what one skill found in the next instead of exploring again. For a large codebase, run the skills in parallel subagents and keep only the findings and Artifact links.
+
+If a skill isn't installed or can't finish, explore that part yourself as far as the page needs, and say which report is missing. If a skill finds nothing to report (e.g. no client-facing endpoints), say so in one line.
 
 **Project:** read the proposal or design doc, the epic and its tickets, the PRs and the discussion threads.
 
@@ -93,13 +95,19 @@ For a **technique** (something the user would apply, e.g. blue-green deployment)
 <overview diagram>
 - <component>: <what it's responsible for> (<directory or file>)
 
+**How clients get in:** <who connects, through which main endpoints, and what is in front of the workload>
+
 **Business flow:** <the main flow, named by what the user achieves, e.g. "A customer places an order">
 1. <who does what, and what happens in business terms> — <component> (<file:line>)
 2. ...
 
 **Where to start reading:** <3–5 files or docs, in order, and what each one teaches>
+
+**Full reports**
+- [<Artifact title>](<link>): <what it answers>
 ```
 
+- This page is the starting point; the system skills' reports hold the details. Summarize their findings and link to them, don't copy their tables and full diagrams.
 - **Architecture** is the overview: the 3–8 main components, how they connect and what they depend on. Leave out internal classes and helpers.
 - **Business flow** is told from the user's or business's side first, and the code second. Cover the main flow; list other important flows in one line each.
 
@@ -141,11 +149,11 @@ For every type, drop any section that has nothing useful to say.
 
 Follow the `draw-data-flow` skill when the flow crosses several components, or words alone make it hard to follow. Skip it for a topic where no data moves.
 
-Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately. For a system, always draw the architecture overview, and draw the business flow too if it's complex. For a project that changes the architecture or data flow, draw before and after.
+Put the diagrams in the same Artifact, as inline SVG, next to the section they explain; don't publish them separately (the system skills' own reports are the exception). For a system, always draw the architecture overview, and draw the business flow too if it's complex. For a project that changes the architecture or data flow, draw before and after.
 
 ## 5. Reply in the chat
 
-With an Artifact, reply with only its link and the **In short** lines; don't repeat the page. Either way, end with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
+With an Artifact, reply with only its link and the **In short** lines; don't repeat the page. For a system, also list the links to the full reports. Either way, end with one line naming the 2–3 parts most worth digging into next, so the user can pick one.
 
 ## Style
 
